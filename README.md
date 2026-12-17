@@ -30,7 +30,7 @@ Los LLM se equivocan con lo "muy español": calculan mal la letra del DNI, inven
 | 🧾 [**verifactu**](skills/verifactu/SKILL.md) | Huella **SHA-256 encadenada** de registros de alta/anulación (verificada con los ejemplos oficiales de la AEAT), URL del **QR**, verificación de cadenas, checklist de adaptación de software (RD 1007/2023, Orden HAC/1177/2024). | "Verifactu", "ley antifraude", "huella de factura", "QR AEAT", adaptar ERP/TPV |
 | 🪪 [**validar-documentos-es**](skills/validar-documentos-es/SKILL.md) | Valida y corrige **DNI, NIE, NIF, CIF**, NIF K/L/M, **IBAN**, **CCC** y **código postal**; tipo de sociedad, provincia, IBAN desde CCC, validación en SQL. | "valida este DNI", limpiar CRM, alta de clientes/proveedores |
 | 📜 [**boe**](skills/boe/SKILL.md) | API de Datos Abiertos del **BOE y BORME**: sumario del día por sección, documentos `BOE-A-…`, **legislación consolidada** vigente por artículos. | "¿qué sale hoy en el BOE?", oposiciones, subvenciones, "qué dice el art. X de la ley Y" |
-| 🗄️ [**sql-en-espanol**](skills/sql-en-espanol/SKILL.md) | **Text-to-SQL en español**: tildes y ñ (collations), fechas DD/MM, IVA/IRPF, trimestres fiscales (303, 347), dos apellidos, **provincias y CCAA (INE)** con tablas maestras listas. Además enseña SQL y traduce **AstroSQL ↔ MariaDB** ([AstroDB](https://github.com/AstroSoftwareMoon/AstroDB)). | "sácame la facturación del 3T por comunidad", aprender SQL en español |
+| 🗄️ [**sql-en-espanol**](skills/sql-en-espanol/SKILL.md) | **Text-to-SQL en español**: tildes y ñ (collations), fechas DD/MM, IVA/IRPF, trimestres fiscales (303, 347), dos apellidos, **provincias y CCAA (INE)** con tablas maestras listas. | "sácame la facturación del 3T por comunidad", consultas sobre tablas en español |
 
 ## 🚀 Instalación
 

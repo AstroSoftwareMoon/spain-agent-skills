@@ -1,14 +1,10 @@
 ---
 name: sql-en-espanol
-description: Convierte preguntas en español a SQL correcto (text-to-SQL / NL2SQL) y explica consultas en español. Resuelve lo que suele fallar con datos españoles — tildes y eñes en búsquedas y ordenación, fechas DD/MM/AAAA, decimales con coma, trimestres fiscales (modelo 303/130), IVA/IRPF, NIF, dos apellidos, provincias y comunidades autónomas con códigos INE. Úsala cuando el usuario pida una consulta SQL en español, "sácame / dame / cuántos / listado de…" sobre una base de datos, o trabaje con tablas o columnas con nombres en español (clientes, facturas, pedidos, importe, fecha_alta…) en PostgreSQL, MySQL/MariaDB, SQL Server, SQLite u Oracle. También enseña SQL a hispanohablantes y traduce entre AstroSQL (SQL con palabras clave en español, de AstroDB) y MariaDB/MySQL.
+description: Convierte preguntas en español a SQL correcto (text-to-SQL / NL2SQL) y explica consultas en español. Resuelve lo que suele fallar con datos españoles — tildes y eñes en búsquedas y ordenación, fechas DD/MM/AAAA, decimales con coma, trimestres fiscales (modelo 303/130), IVA/IRPF, NIF, dos apellidos, provincias y comunidades autónomas con códigos INE. Úsala cuando el usuario pida una consulta SQL en español, "sácame / dame / cuántos / listado de…" sobre una base de datos, o trabaje con tablas o columnas con nombres en español (clientes, facturas, pedidos, importe, fecha_alta…) en PostgreSQL, MySQL/MariaDB, SQL Server, SQLite u Oracle.
 license: MIT
 ---
 
 # SQL en español
-
-Dos usos:
-- **Text-to-SQL**: el usuario pregunta en español y quiere la consulta (secciones de abajo).
-- **Enseñar SQL / AstroSQL**: con estudiantes, o al traducir entre [AstroSQL](https://github.com/AstroSoftwareMoon/AstroDB) (palabras clave en español: `SELECCIONAR … DE … DONDE`) y MariaDB/MySQL. Diccionario y reglas en `references/astrosql.md`. Muestra primero la versión en español y luego el equivalente en MariaDB.
 
 ## Flujo
 1. **Identifica el dialecto** (pregúntalo o infiérelo de la conexión/ORM). Si no se sabe, escribe PostgreSQL y comenta las diferencias clave.
