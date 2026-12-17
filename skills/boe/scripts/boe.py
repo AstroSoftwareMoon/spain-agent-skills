@@ -107,7 +107,8 @@ def documento(id_: str) -> dict:
     """Documento del diario (BOE-A-…, BOE-B-…) vía el XML público."""
     xml = _get(f"{BASE}/diario_boe/xml.php?id={urllib.parse.quote(id_)}", accept="application/xml")
     root = ET.fromstring(xml)
-    meta = {e.tag: (e.text or "").strip() for e in root.find("metadatos") or []}
+    meta_el = root.find("metadatos")
+    meta = {e.tag: (e.text or "").strip() for e in (meta_el if meta_el is not None else [])}
     texto_el = root.find("texto")
     texto = "\n\n".join(" ".join(p.itertext()).strip() for p in (texto_el if texto_el is not None else []))
     return {"id": id_, "metadatos": meta, "texto": texto,
@@ -118,11 +119,15 @@ def ley(id_: str, indice=False, bloque: str | None = None):
     """Legislación consolidada (texto vigente con todas sus modificaciones)."""
     base = f"{API}/legislacion-consolidada/id/{urllib.parse.quote(id_)}"
     if indice:
-        return _get(f"{base}/texto/indice")
+        data = _get(f"{base}/texto/indice")
+        bloques = data[0].get("bloque", []) if isinstance(data, list) and data else data
+        return "\n".join(f"{b.get('id'):<8} {b.get('titulo')}" for b in _as_list(bloques))
     if bloque:
         xml = _get(f"{base}/texto/bloque/{urllib.parse.quote(bloque)}", accept="application/xml")
         root = ET.fromstring(xml)
-        return "\n".join(t.strip() for t in root.itertext() if t.strip())
+        cuerpo = root.find("data")
+        cuerpo = cuerpo if cuerpo is not None else root
+        return "\n".join(t.strip() for t in cuerpo.itertext() if t.strip())
     return _get(f"{base}/metadatos")
 
 
@@ -143,6 +148,10 @@ def _print(obj, as_json):
         print(json.dumps(obj, ensure_ascii=False, indent=2) if not isinstance(obj, str) else obj)
         return
     for r in obj:
+        if "rango" in r:  # resultado de buscar-ley
+            estado = " · VIGENCIA AGOTADA" if r.get("vigencia_agotada") == "S" else ""
+            print(f"{r['id']} · {r.get('rango') or ''}{estado}\n    {r['titulo']}\n    {r.get('url') or ''}")
+            continue
         print(f"[{r.get('seccion', '')}] {r['id']} · {r.get('departamento', '')}\n    {r['titulo']}\n    {r.get('url_pdf') or r.get('url_html') or r.get('url') or ''}")
     print(f"\n{len(obj)} resultados")
 

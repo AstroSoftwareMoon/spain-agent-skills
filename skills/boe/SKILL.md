@@ -43,6 +43,7 @@ python scripts/boe.py ley BOE-A-2018-16673 --bloque a6    # texto vigente de un 
 ## Cómo responder
 - Cita **siempre** el identificador (`BOE-A-AAAA-NNNNN`), el título y el enlace `https://www.boe.es/buscar/act.php?id=…` (consolidada) o `https://www.boe.es/diario_boe/txt.php?id=…` (diario).
 - Para preguntas sobre "qué dice la ley hoy", usa **legislación consolidada** (texto vigente), no la publicación original del diario, que puede estar modificada.
+- `vigencia_agotada = N` **no garantiza** que la norma no esté derogada (p. ej. la LO 15/1999 aparece así). Antes de citarla como vigente, revisa el análisis (`/id/{ID}/analisis`, referencias posteriores) o el aviso de derogación en `act.php`.
 - Domingos no hay BOE (404). Si la fecha es hoy y aún no hay sumario, prueba con el día anterior.
 - Resume en lenguaje claro, pero no des asesoramiento jurídico definitivo: indica que el texto oficial prevalece.
 - Leyes muy consultadas: Constitución `BOE-A-1978-31229` · LPAC 39/2015 `BOE-A-2015-10565` · LRJSP 40/2015 `BOE-A-2015-10566` · LOPDGDD 3/2018 `BOE-A-2018-16673` · Estatuto de los Trabajadores `BOE-A-2015-11430` · LIVA 37/1992 `BOE-A-1992-28740` · LGT 58/2003 `BOE-A-2003-23186` · Ley de Sociedades de Capital `BOE-A-2010-10544` · Código Civil `BOE-A-1889-4763` · RD 1007/2023 (VERI*FACTU) `BOE-A-2023-24840`.
