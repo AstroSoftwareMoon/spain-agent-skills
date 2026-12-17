@@ -8,7 +8,7 @@ license: MIT
 
 ## Qué es (contexto rápido)
 - **Base legal**: Ley 11/2021 antifraude (art. 29.2.j LGT), **RD 1007/2023** (Reglamento de requisitos de los sistemas informáticos de facturación, RRSIF), **Orden HAC/1177/2024** (especificaciones técnicas).
-- **Calendario**: el RDL 15/2025 aplazó la obligación a **1 de enero de 2027** (contribuyentes del Impuesto sobre Sociedades) y **1 de julio de 2027** (resto: autónomos, etc.). Los fabricantes de software debían adaptarse antes. Antes de afirmar plazos, recuerda al usuario que confirme en la sede de la AEAT por si ha habido cambios.
+- **Calendario** (RDL 15/2025, `BOE-A-2025-24446`, que modifica el RD 1007/2023): sistemas adaptados **antes del 1 de enero de 2027** para contribuyentes del Impuesto sobre Sociedades (art. 3.1.a) y **antes del 1 de julio de 2027** para el resto (autónomos/IRPF, etc.). Antes de afirmar plazos, comprueba con la skill `boe` o la sede de la AEAT por si hay cambios posteriores.
 - **Quién**: empresarios y profesionales que facturan con software. **Excluidos**: quienes están en SII, territorios forales con TicketBAI/BATUZ (País Vasco, Navarra), y quien factura sin sistema informático.
 - **Dos modalidades**:
   1. **VERI*FACTU**: el SIF envía cada registro a la AEAT en tiempo (casi) real. Requisitos de conservación y firma más ligeros.

@@ -132,7 +132,8 @@ def ley(id_: str, indice=False, bloque: str | None = None):
 
 
 def buscar_ley(texto: str, limit: int = 10):
-    q = {"query": {"query_string": {"query": f"titulo:({texto})"}},
+    seguro = re.sub(r'([+\-=&|><!(){}\[\]^"~*?:\\/])', r"\\\1", texto)
+    q = {"query": {"query_string": {"query": f"titulo:({seguro})", "default_operator": "AND"}},
          "sort": [{"fecha_actualizacion": "desc"}]}
     url = f"{API}/legislacion-consolidada?" + urllib.parse.urlencode(
         {"query": json.dumps(q, ensure_ascii=False), "limit": limit, "offset": 0})
@@ -140,7 +141,7 @@ def buscar_ley(texto: str, limit: int = 10):
     return [{"id": d.get("identificador"), "titulo": d.get("titulo"), "rango": (d.get("rango") or {}).get("texto")
              if isinstance(d.get("rango"), dict) else d.get("rango"),
              "fecha_disposicion": d.get("fecha_disposicion"), "vigencia_agotada": d.get("vigencia_agotada"),
-             "url": d.get("url_html_consolidada")} for d in _as_list(data)]
+             "url": d.get("url_html_consolidada")} for d in _as_list(data) if isinstance(d, dict)]
 
 
 def _print(obj, as_json):
