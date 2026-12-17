@@ -1,0 +1,24 @@
+{
+  "name": "spain-agent-skills",
+  "owner": {
+    "name": "AstroSoftwareMoon"
+  },
+  "metadata": {
+    "description": "Skills para agentes de IA aplicadas a España: VERI*FACTU, DNI/NIE/CIF/IBAN, BOE y SQL en español.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "spain-skills",
+      "description": "VERI*FACTU (huella y QR AEAT), validación de DNI/NIE/CIF/IBAN/CCC, BOE/BORME y text-to-SQL en español.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/verifactu",
+        "./skills/validar-identificadores-es",
+        "./skills/boe",
+        "./skills/sql-espanol"
+      ]
+    }
+  ]
+}

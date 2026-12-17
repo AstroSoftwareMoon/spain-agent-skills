@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Spain Agent Skills logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#7A0A1C"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD23F"/><stop offset="1" stop-color="#F1BF00"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <rect x="8" y="88" width="240" height="80" fill="url(#gold)"/>
+  <!-- agent bracket glyph -->
+  <path d="M84 104 L60 128 L84 152" fill="none" stroke="#7A0A1C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M172 104 L196 128 L172 152" fill="none" stroke="#7A0A1C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- spark -->
+  <path d="M128 96 C132 118 138 124 160 128 C138 132 132 138 128 160 C124 138 118 132 96 128 C118 124 124 118 128 96 Z" fill="#C8102E"/>
+  <text x="128" y="66" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" letter-spacing="4">SKILLS</text>
+  <text x="128" y="216" text-anchor="middle" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#FFFFFF" letter-spacing="6">ES</text>
+</svg>
