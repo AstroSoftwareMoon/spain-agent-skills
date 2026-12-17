@@ -41,6 +41,11 @@ python scripts/boe.py ley BOE-A-2018-16673 --bloque a6    # texto vigente de un 
 - `GET /diario_boe/xml.php?id={ID}` — XML de una disposición publicada
 
 ## Cómo responder
+- Regla de oro: **ninguna ley, artículo, plazo o fecha de memoria**. Si no lo has leído en una fuente oficial en esta conversación, búscalo con el script o dilo.
+- Distingue fecha de publicación, de entrada en vigor y de aplicación: no son la misma.
+- Un real decreto-ley necesita convalidación del Congreso en 30 días; si está pendiente, dilo.
+- Lo autonómico no está en el BOE: BOJA, DOGC, BOCM, DOGV… Plazos de oposiciones y ayudas: manda la convocatoria concreta.
+- Formato: 1) qué dice en lenguaje llano, 2) cita exacta (ID y artículo), 3) desde cuándo y a quién aplica, 4) qué no has podido verificar.
 - Cita **siempre** el identificador (`BOE-A-AAAA-NNNNN`), el título y el enlace `https://www.boe.es/buscar/act.php?id=…` (consolidada) o `https://www.boe.es/diario_boe/txt.php?id=…` (diario).
 - Para preguntas sobre "qué dice la ley hoy", usa **legislación consolidada** (texto vigente), no la publicación original del diario, que puede estar modificada.
 - `vigencia_agotada = N` **no garantiza** que la norma no esté derogada (p. ej. la LO 15/1999 aparece así). Antes de citarla como vigente, revisa el análisis (`/id/{ID}/analisis`, referencias posteriores) o el aviso de derogación en `act.php`.

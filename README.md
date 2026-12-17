@@ -28,9 +28,9 @@ Los LLM se equivocan con lo "muy español": calculan mal la letra del DNI, inven
 | Skill | Qué hace | Cuándo se activa |
 |---|---|---|
 | 🧾 [**verifactu**](skills/verifactu/SKILL.md) | Huella **SHA-256 encadenada** de registros de alta/anulación (verificada con los ejemplos oficiales de la AEAT), URL del **QR**, verificación de cadenas, checklist de adaptación de software (RD 1007/2023, Orden HAC/1177/2024). | "Verifactu", "ley antifraude", "huella de factura", "QR AEAT", adaptar ERP/TPV |
-| 🪪 [**validar-identificadores-es**](skills/validar-identificadores-es/SKILL.md) | Valida y corrige **DNI, NIE, NIF, CIF**, NIF K/L/M, **IBAN**, **CCC** y **código postal**; tipo de sociedad, provincia, IBAN desde CCC, validación en SQL. | "valida este DNI", limpiar CRM, alta de clientes/proveedores |
+| 🪪 [**validar-documentos-es**](skills/validar-documentos-es/SKILL.md) | Valida y corrige **DNI, NIE, NIF, CIF**, NIF K/L/M, **IBAN**, **CCC** y **código postal**; tipo de sociedad, provincia, IBAN desde CCC, validación en SQL. | "valida este DNI", limpiar CRM, alta de clientes/proveedores |
 | 📜 [**boe**](skills/boe/SKILL.md) | API de Datos Abiertos del **BOE y BORME**: sumario del día por sección, documentos `BOE-A-…`, **legislación consolidada** vigente por artículos. | "¿qué sale hoy en el BOE?", oposiciones, subvenciones, "qué dice el art. X de la ley Y" |
-| 🗄️ [**sql-espanol**](skills/sql-espanol/SKILL.md) | **Text-to-SQL en español**: tildes y ñ (collations), fechas DD/MM, IVA/IRPF, trimestres fiscales (303, 347), dos apellidos, **provincias y CCAA (INE)** con tablas maestras listas. | "sácame la facturación del 3T por comunidad", consultas sobre tablas en español |
+| 🗄️ [**sql-en-espanol**](skills/sql-en-espanol/SKILL.md) | **Text-to-SQL en español**: tildes y ñ (collations), fechas DD/MM, IVA/IRPF, trimestres fiscales (303, 347), dos apellidos, **provincias y CCAA (INE)** con tablas maestras listas. Además enseña SQL y traduce **AstroSQL ↔ MariaDB** ([AstroDB](https://github.com/AstroSoftwareMoon/AstroDB)). | "sácame la facturación del 3T por comunidad", aprender SQL en español |
 
 ## 🚀 Instalación
 
@@ -55,7 +55,7 @@ Cada skill es una carpeta autocontenida con `SKILL.md` (frontmatter `name` + `de
 
 ### Como librería Python
 ```bash
-python skills/validar-identificadores-es/scripts/validar.py B12345674
+python skills/validar-documentos-es/scripts/validar.py B12345674
 python skills/verifactu/scripts/verifactu.py qr --nif 89890001K --num 12345678/G33 --fecha 01-01-2024 --importe 241.40
 python skills/boe/scripts/boe.py sumario --seccion 2B
 ```
@@ -63,7 +63,7 @@ python skills/boe/scripts/boe.py sumario --seccion 2B
 ## 💬 Ejemplos de uso
 
 > **Tú:** Revisa este CSV de proveedores y dime qué NIF e IBAN están mal.
-> **Agente:** *(usa `validar-identificadores-es`)* 3 de 120 tienen errores: `B1234567**5**` (control debería ser 4)…
+> **Agente:** *(usa `validar-documentos-es`)* 3 de 120 tienen errores: `B1234567**5**` (control debería ser 4)…
 
 > **Tú:** Tengo un TPV en Node. ¿Qué me falta para VERI\*FACTU?
 > **Agente:** *(usa `verifactu`)* checklist + función de huella encadenada + generación del QR, con tests contra los ejemplos de la AEAT.
@@ -72,7 +72,7 @@ python skills/boe/scripts/boe.py sumario --seccion 2B
 > **Agente:** *(usa `boe`)* consulta la sección II.B del sumario de hoy y te da los `BOE-A-…` con enlace.
 
 > **Tú:** Facturación por comunidad autónoma del tercer trimestre, de mayor a menor.
-> **Agente:** *(usa `sql-espanol`)* SQL con rango de fechas semiabierto, base imponible sin IVA y join a provincias por código postal.
+> **Agente:** *(usa `sql-en-espanol`)* SQL con rango de fechas semiabierto, base imponible sin IVA y join a provincias por código postal.
 
 ## 🧪 Tests
 ```bash
@@ -101,13 +101,13 @@ Herramientas orientativas, no asesoramiento fiscal ni jurídico. Contrasta siemp
 **Spain Agent Skills** is a collection of [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills) that teach AI agents (Claude Code, Claude.ai, Codex, Cursor, Gemini CLI…) Spain-specific tasks with deterministic, dependency-free Python scripts:
 
 - **verifactu** — Spanish e-invoicing anti-fraud regulation (VERI\*FACTU / Verifactu): chained SHA-256 invoice record hash, AEAT QR code URL, chain verification, compliance checklist.
-- **validar-identificadores-es** — Spanish ID validation: DNI, NIE, NIF, CIF, IBAN, CCC bank account, postal code.
+- **validar-documentos-es** — Spanish ID validation: DNI, NIE, NIF, CIF, IBAN, CCC bank account, postal code.
 - **boe** — Spain's Official State Gazette (BOE) and BORME open-data API: daily summary, documents, consolidated legislation.
-- **sql-espanol** — Spanish-language text-to-SQL: accents/collations, Spanish dates and decimals, VAT/fiscal quarters, INE province and region master data.
+- **sql-en-espanol** — Spanish-language text-to-SQL: accents/collations, Spanish dates and decimals, VAT/fiscal quarters, INE province and region master data.
 
 Install in Claude Code: `/plugin marketplace add AstroSoftwareMoon/spain-agent-skills`.
 
 <sub>Palabras clave: verifactu python, verifactu hash, huella verifactu, qr verifactu, ley antifraude, validar dni, validar nie, validar cif, validar nif, validar iban, calcular letra dni, api boe, datos abiertos boe, borme, text to sql español, nl2sql spanish, claude skills, agent skills, mcp, chatgpt, ia españa.</sub>
 
 ## Licencia
-[MIT](LICENSE) — úsalo, forkéalo y mejóralo. Si te ahorra tiempo, deja una ⭐.
+[MIT](LICENSE) — por [AstroSoftwareMoon](https://github.com/AstroSoftwareMoon). Úsalo, forkéalo y mejóralo. Si te ahorra tiempo, deja una ⭐.

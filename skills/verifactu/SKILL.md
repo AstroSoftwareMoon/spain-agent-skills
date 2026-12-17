@@ -55,7 +55,13 @@ También es importable: `from verifactu import huella_alta, huella_anulacion, ur
 
 Más detalle (tipos de factura, claves, campos del XML, errores típicos): `references/especificaciones.md`.
 
+## Al programar
+- Nunca permitas editar o borrar una factura emitida: corrección = factura rectificativa o registro de anulación.
+- Guarda la cadena completa: perder un registro rompe la verificación de todos los siguientes.
+- En pruebas usa el entorno de preproducción de la AEAT (`--pruebas`), nunca datos reales de clientes.
+
 ## Cómo responder
+- No confundas VERI*FACTU con la factura electrónica B2B (Ley Crea y Crece): son obligaciones distintas.
 - Si piden adaptar su software: lista de comprobación de `references/especificaciones.md` + código usando el script.
 - No inventes endpoints SOAP ni versiones de XSD: remite a la documentación técnica de la AEAT (sede.agenciatributaria.gob.es → VERI*FACTU → Información técnica).
 - Distingue siempre VERI*FACTU (AEAT) de TicketBAI (Diputaciones forales) y SII.

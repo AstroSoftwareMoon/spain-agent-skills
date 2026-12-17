@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/verifactu/scripts"))
-sys.path.insert(0, str(ROOT / "skills/validar-identificadores-es/scripts"))
+sys.path.insert(0, str(ROOT / "skills/validar-documentos-es/scripts"))
 
 import validar as v  # noqa: E402
 import verifactu as vf  # noqa: E402

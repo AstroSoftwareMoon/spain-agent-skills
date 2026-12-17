@@ -15,9 +15,9 @@
       "strict": false,
       "skills": [
         "./skills/verifactu",
-        "./skills/validar-identificadores-es",
+        "./skills/validar-documentos-es",
         "./skills/boe",
-        "./skills/sql-espanol"
+        "./skills/sql-en-espanol"
       ]
     }
   ]

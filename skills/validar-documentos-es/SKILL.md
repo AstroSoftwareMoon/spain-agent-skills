@@ -1,5 +1,5 @@
 ---
-name: validar-identificadores-es
+name: validar-documentos-es
 description: Valida y corrige identificadores españoles con su algoritmo oficial — DNI, NIE, NIF, CIF (NIF de sociedades y entidades), NIF especiales K/L/M, NIF-IVA (ES…), IBAN y CCC bancario, y código postal con su provincia. Calcula letras y dígitos de control, detecta el tipo de entidad (SL, SA, comunidad de propietarios…) y genera IBAN desde CCC. Úsala cuando el usuario pida validar, comprobar, limpiar o generar DNI, NIE, NIF, CIF, IBAN, cuenta bancaria o código postal de España, o cuando limpies datos de clientes/proveedores españoles.
 license: MIT
 ---
